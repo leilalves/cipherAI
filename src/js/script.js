@@ -262,3 +262,31 @@ document.addEventListener('DOMContentLoaded', () => {
         buildDots();
         updateCarousel();
     }
+
+const openAgnesModal = document.getElementById('open-agnes-modal');
+const agnesStoryModal = document.getElementById('agnes-story-modal');
+const closeAgnesModal = document.getElementById('close-agnes-modal');
+
+if (openAgnesModal && agnesStoryModal) {
+    openAgnesModal.addEventListener('click', () => {
+        agnesStoryModal.classList.add('active');
+    });
+
+    if (closeAgnesModal) {
+        closeAgnesModal.addEventListener('click', () => {
+            agnesStoryModal.classList.remove('active');
+        });
+    }
+
+    agnesStoryModal.addEventListener('click', (e) => {
+        if (e.target === agnesStoryModal) {
+            agnesStoryModal.classList.remove('active');
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && agnesStoryModal.classList.contains('active')) {
+            agnesStoryModal.classList.remove('active');
+        }
+    });
+}
